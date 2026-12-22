@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "000453a4c15caf64e7db036c5a29a231a83e8be631583ff4eeb99d34149483af",
-      "source": {
-        "revision": "4f060f46f51c0e878222086dc8489347e0fcf2b1",
-        "path": "README.md",
-        "sha256": "36b2a2231614186c7095b59ee87c8a7ed75e5b2aac36a4651e8c206b5225c603",
-        "authors": [
-          "Francesco Carli",
-          "Dario Melegari",
-          "Paolo Solinas"
-        ],
-        "locator": "Page 6, Section IV.B, Definition IV.1, Equation (18)",
-        "prior_credit": "Carli, Melegari and Solinas explicitly define this maximum and state the equivalence."
-      },
       "reading": {
         "en": {
           "statement": "For arbitrary real three-time and first-and-third-time binary tables, the maximum of the absolute differences over the four first-and-third outcomes is nonnegative and equals zero exactly when every full-table marginal over the middle outcome equals the corresponding omitted-middle probability.",
@@ -37,7 +23,45 @@
           "title": "中间 NSIT 违背量为零等价于边缘一致",
           "value": "逐项核验原文中随机性下界及取等条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The zero discrepancy and any positive discrepancy, including tables with zero entries.",
+        "correspondence": {
+          "conclusion": "For arbitrary real three-time and first-and-third-time binary tables, the maximum of the absolute differences over the four first-and-third outcomes is nonnegative and equals zero exactly when every full-table marginal over the middle outcome equals the corresponding omitted-middle probability.",
+          "correspondence": "The nested maxima cover the four binary pairs. Each absolute residual vanishes exactly when its corresponding marginal equation holds.",
+          "definitions": "Two binary tables; the violation uses every one of the four first-and-third outcomes exactly as in the source. Nonnegativity and normalization of the tables are unnecessary for this algebraic equivalence.",
+          "hypotheses": "Two binary tables; the violation uses every one of the four first-and-third outcomes exactly as in the source. Nonnegativity and normalization of the tables are unnecessary for this algebraic equivalence.",
+          "reviewer": "site-review-4Ea2JvJ61Ec39mZaJgKhoDPwkjEv-KebM7iw1dqB1G0",
+          "scope": "Page 6, Section IV.B, Definition IV.1, Equation (18)",
+          "source_statement": "For arbitrary real three-time and first-and-third-time binary tables, the maximum of the absolute differences over the four first-and-third outcomes is nonnegative and equals zero exactly when every full-table marginal over the middle outcome equals the corresponding omitted-middle probability."
+        },
+        "dependencies": "Finite probability sums, the real logarithm and square root, and for the qubit targets real Bloch rotations.",
+        "domains": "Two binary tables; the violation uses every one of the four first-and-third outcomes exactly as in the source. Nonnegativity and normalization of the tables are unnecessary for this algebraic equivalence.",
+        "evidence": {
+          "audit_sha256": "613c925d43975a84f07bcdcf2ac35d577f186640e99ff1b53db41ee0d435178d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1d4efb1cfbffd5a3baea3637fd8285a9b3b37df48a6033dec95a615fed3cb4d3"
+        },
+        "nonvacuity": "Take the omitted-middle table equal to the marginalized triple table to attain zero.",
+        "preparer": "site-publication-4f060f46f51c0e878222086dc8489347e0fcf2b1",
+        "reviewer": "site-review-4Ea2JvJ61Ec39mZaJgKhoDPwkjEv-KebM7iw1dqB1G0",
+        "source_sha256": "36b2a2231614186c7095b59ee87c8a7ed75e5b2aac36a4651e8c206b5225c603",
+        "target_digest": "000453a4c15caf64e7db036c5a29a231a83e8be631583ff4eeb99d34149483af"
+      },
+      "source": {
+        "authors": [
+          "Francesco Carli",
+          "Dario Melegari",
+          "Paolo Solinas"
+        ],
+        "locator": "Page 6, Section IV.B, Definition IV.1, Equation (18)",
+        "path": "README.md",
+        "prior_credit": "Carli, Melegari and Solinas explicitly define this maximum and state the equivalence.",
+        "revision": "4f060f46f51c0e878222086dc8489347e0fcf2b1",
+        "sha256": "36b2a2231614186c7095b59ee87c8a7ed75e5b2aac36a4651e8c206b5225c603"
+      },
+      "state": "ready",
+      "target_digest": "000453a4c15caf64e7db036c5a29a231a83e8be631583ff4eeb99d34149483af"
     }
   }
 }
