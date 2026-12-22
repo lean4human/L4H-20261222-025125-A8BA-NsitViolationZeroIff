@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "With all entries zero the maximum is zero. A single unit omitted entry against zeros gives one.",
+      "clause": "nsitViolationZeroIff",
+      "conclusion": "The four-way maximum vanishes precisely when each absolute residual does, equivalent to all four marginal equalities.",
+      "definitions": "There are four residuals, each summing over the discarded middle outcome before subtracting the omitted protocol.",
+      "dependencies": "The maximum order characterization and absolute value zero test give both implications.",
+      "hypotheses": "The absolute values are nonnegative even for unnormalized signed tables.",
+      "nonvacuity": "Choosing the omitted table to be the middle marginal always realizes consistency.",
+      "quantifiers": "Both tables are arbitrary real functions on the respective binary tuples.",
+      "scope_and_credit": "The general real-table test directly specializes to Carli, Melegari and Solinas, Definition IV.1 and equation 18. Both texts state why normalization is unnecessary.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1d4efb1cfbffd5a3baea3637fd8285a9b3b37df48a6033dec95a615fed3cb4d3",
+  "repository": "lean4human/L4H-20261222-025125-A8BA-NsitViolationZeroIff",
+  "reviewer_operation": "site-review-4Ea2JvJ61Ec39mZaJgKhoDPwkjEv-KebM7iw1dqB1G0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Both tables are arbitrary real functions on the respective binary tuples. There are four residuals, each summing over the discarded middle outcome before subtracting the omitted protocol. The absolute values are nonnegative even for unnormalized signed tables. The four-way maximum vanishes precisely when each absolute residual does, equivalent to all four marginal equalities.",
+  "source_digest": "36b2a2231614186c7095b59ee87c8a7ed75e5b2aac36a4651e8c206b5225c603",
+  "target_id": "proposition"
+}

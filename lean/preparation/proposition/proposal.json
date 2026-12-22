@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The condition C holds if and only if v = 0.",
+      "id": "nsitViolationZeroIff",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (P : Bool → Bool → Bool → ℝ) (Q : Bool → Bool → ℝ),\n    0 ≤ nsitViolation P Q ∧\n    (nsitViolation P Q = 0 ↔ ∀ a c, (∑ b : Bool, P a b c) = Q a c)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-4f060f46f51c0e878222086dc8489347e0fcf2b1",
+  "reading": {
+    "en": {
+      "contribution": "Independent Lean verification of both directions and nonnegativity.",
+      "credit": "Carli, Melegari and Solinas explicitly define this maximum and state the equivalence.",
+      "motivation": "Equation 18 defines the observed discrepancy and states its exact zero criterion.",
+      "statement": "For arbitrary real three-time and first-and-third-time binary tables, the maximum of the absolute differences over the four first-and-third outcomes is nonnegative and equals zero exactly when every full-table marginal over the middle outcome equals the corresponding omitted-middle probability.",
+      "title": "Zero intermediate NSIT violation is equivalent to exact consistency"
+    },
+    "zh": {
+      "contribution": "独立 Lean 验证两个方向及违背量非负。",
+      "credit": "保留源论文及其所引用先前工作的归属。",
+      "motivation": "对固定测量协议的概率与熵结论进行严格核验。",
+      "statement": "对任意实数三时刻二元概率表及第一第三时刻二元表，四组首末结果的绝对差最大值非负，并且为零当且仅当完整表对中间结果的每个边缘等于省略中间测量的对应概率。",
+      "title": "中间 NSIT 违背量为零等价于边缘一致"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-025125-A8BA-NsitViolationZeroIff",
+  "review_scope": {
+    "boundary_cases": "The zero discrepancy and any positive discrepancy, including tables with zero entries.",
+    "correspondence": {
+      "conclusion": "For arbitrary real three-time and first-and-third-time binary tables, the maximum of the absolute differences over the four first-and-third outcomes is nonnegative and equals zero exactly when every full-table marginal over the middle outcome equals the corresponding omitted-middle probability.",
+      "correspondence": "The nested maxima cover the four binary pairs. Each absolute residual vanishes exactly when its corresponding marginal equation holds.",
+      "definitions": "Two binary tables; the violation uses every one of the four first-and-third outcomes exactly as in the source. Nonnegativity and normalization of the tables are unnecessary for this algebraic equivalence.",
+      "hypotheses": "Two binary tables; the violation uses every one of the four first-and-third outcomes exactly as in the source. Nonnegativity and normalization of the tables are unnecessary for this algebraic equivalence.",
+      "reviewer": "site-review-4Ea2JvJ61Ec39mZaJgKhoDPwkjEv-KebM7iw1dqB1G0",
+      "scope": "Page 6, Section IV.B, Definition IV.1, Equation (18)",
+      "source_statement": "For arbitrary real three-time and first-and-third-time binary tables, the maximum of the absolute differences over the four first-and-third outcomes is nonnegative and equals zero exactly when every full-table marginal over the middle outcome equals the corresponding omitted-middle probability."
+    },
+    "dependencies": "Finite probability sums, the real logarithm and square root, and for the qubit targets real Bloch rotations.",
+    "domains": "Two binary tables; the violation uses every one of the four first-and-third outcomes exactly as in the source. Nonnegativity and normalization of the tables are unnecessary for this algebraic equivalence.",
+    "nonvacuity": "Take the omitted-middle table equal to the marginalized triple table to attain zero.",
+    "preparer": "site-publication-4f060f46f51c0e878222086dc8489347e0fcf2b1",
+    "reviewer": "site-review-4Ea2JvJ61Ec39mZaJgKhoDPwkjEv-KebM7iw1dqB1G0",
+    "source_sha256": "36b2a2231614186c7095b59ee87c8a7ed75e5b2aac36a4651e8c206b5225c603",
+    "target_digest": "000453a4c15caf64e7db036c5a29a231a83e8be631583ff4eeb99d34149483af"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Francesco Carli",
+      "Dario Melegari",
+      "Paolo Solinas"
+    ],
+    "locator": "Page 6, Section IV.B, Definition IV.1, Equation (18)",
+    "path": "README.md",
+    "prior_credit": "Carli, Melegari and Solinas explicitly define this maximum and state the equivalence.",
+    "revision": "4f060f46f51c0e878222086dc8489347e0fcf2b1",
+    "sha256": "36b2a2231614186c7095b59ee87c8a7ed75e5b2aac36a4651e8c206b5225c603"
+  },
+  "source_digest": "36b2a2231614186c7095b59ee87c8a7ed75e5b2aac36a4651e8c206b5225c603",
+  "sources": {
+    "README.md": {
+      "sha256": "36b2a2231614186c7095b59ee87c8a7ed75e5b2aac36a4651e8c206b5225c603"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nnoncomputable def nsitResidual (P : Bool → Bool → Bool → ℝ)\n    (Q : Bool → Bool → ℝ) (a c : Bool) : ℝ :=\n  (∑ b : Bool, P a b c) - Q a c\n\nnoncomputable def nsitViolation (P : Bool → Bool → Bool → ℝ)\n    (Q : Bool → Bool → ℝ) : ℝ :=\n  max (max |nsitResidual P Q false false| |nsitResidual P Q false true|)\n      (max |nsitResidual P Q true false| |nsitResidual P Q true true|)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (P : Bool → Bool → Bool → ℝ) (Q : Bool → Bool → ℝ),\n    0 ≤ nsitViolation P Q ∧\n    (nsitViolation P Q = 0 ↔ ∀ a c, (∑ b : Bool, P a b c) = Q a c)\n",
+    "state": "preparing",
+    "target_digest": "000453a4c15caf64e7db036c5a29a231a83e8be631583ff4eeb99d34149483af"
+  },
+  "target_id": "proposition"
+}
