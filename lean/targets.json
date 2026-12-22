@@ -9,5 +9,35 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-025125-A8BA-NsitViolationZeroIff",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "000453a4c15caf64e7db036c5a29a231a83e8be631583ff4eeb99d34149483af",
+      "source": {
+        "revision": "4f060f46f51c0e878222086dc8489347e0fcf2b1",
+        "path": "README.md",
+        "sha256": "36b2a2231614186c7095b59ee87c8a7ed75e5b2aac36a4651e8c206b5225c603",
+        "authors": [
+          "Francesco Carli",
+          "Dario Melegari",
+          "Paolo Solinas"
+        ],
+        "locator": "Page 6, Section IV.B, Definition IV.1, Equation (18)",
+        "prior_credit": "Carli, Melegari and Solinas explicitly define this maximum and state the equivalence."
+      },
+      "reading": {
+        "en": {
+          "statement": "For arbitrary real three-time and first-and-third-time binary tables, the maximum of the absolute differences over the four first-and-third outcomes is nonnegative and equals zero exactly when every full-table marginal over the middle outcome equals the corresponding omitted-middle probability.",
+          "title": "Zero intermediate NSIT violation is equivalent to exact consistency",
+          "value": "Equation 18 defines the observed discrepancy and states its exact zero criterion."
+        },
+        "zh": {
+          "statement": "对任意实数三时刻二元概率表及第一第三时刻二元表，四组首末结果的绝对差最大值非负，并且为零当且仅当完整表对中间结果的每个边缘等于省略中间测量的对应概率。",
+          "title": "中间 NSIT 违背量为零等价于边缘一致",
+          "value": "逐项核验原文中随机性下界及取等条件。"
+        }
+      }
+    }
+  }
 }
